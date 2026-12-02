@@ -41,7 +41,7 @@ h2{margin:8px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;c
 .btn:disabled{opacity:.5}
 .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
-nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 nav button{background:none;border:0;font:inherit;font-size:11.5px;color:var(--muted);min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
 nav button i{font-style:normal;font-size:20px;font-weight:800;line-height:24px}
 nav button[aria-current="page"]{color:var(--green);font-weight:700}
@@ -72,7 +72,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <main><div class="wrap" id="app"></div></main>
 <nav id="nav" hidden><div class="wrap">
   <button type="button" data-v="home"><i>⌂</i>Home</button>
-  <button type="button" data-v="certs"><i>✓</i>Certificates</button>
+  <button type="button" data-v="tab"><i style="color:#0B6B3A">T</i>TAB</button>
+  <button type="button" data-v="certs"><i>✓</i>Certs</button>
   <button type="button" data-v="train"><i>▶</i>Training</button>
   <button type="button" data-v="pol"><i>§</i>Policies</button>
   <button type="button" data-v="mgr"><i>★</i>Manager</button>
@@ -111,6 +112,9 @@ var QUIZ=[
  {q:'A patron is showing signs of intoxication. What do you do?',o:['Serve a light beer instead','Refuse service, offer water or food, and tell the duty manager','Let the next staff member decide'],a:1},
  {q:'Someone is hurt in the Club. After helping, who do you tell?',o:['Nobody if they seem fine','The duty manager, and it goes in the incident register','Post it in the staff group chat'],a:1},
  {q:'A patron asks you to break up a large cash payout so no ID is needed. You:',o:['Do it to keep them happy','Politely refuse and report it to the duty manager','Ask a colleague to do it'],a:1}];
+/* TAB venue advices from MyTab (mytab2.tabcorp.com.au › Venue Advices). Every TAB operator signs each one. */
+var ADVICES=[
+ {no:'295-25',t:'Update to TABCare Forms',d:'8 August 2025',s:'All TABCare forms were updated on Monday 11 August 2025, including a new digital TABCare Enrolment Form so customers can join the program online. Use only the updated forms and throw out any old versions.'}];
 var POLICIES=['Code of conduct','Responsible service of alcohol','Responsible conduct of gambling','AML/CTF program','Work health & safety','Privacy & member data','Uniform & presentation'];
 
 var state={user:null,view:'home',done:{},signed:{},quiz:{}};
@@ -147,6 +151,8 @@ function myTodo(me){
   var t=[];CERTS.forEach(function(c){var d=me.c[c.id];if(d!==null&&d<=60)t.push({k:c.n+(d<0?' expired':' due in '+d+' days'),bad:d<0});});
   var left=MODULES.filter(function(m){return !(state.done[state.user+'|'+m.id]);}).length;
   if(left)t.push({k:left+' training module'+(left>1?'s':'')+' to finish'});
+  var ta=ADVICES.filter(function(a){return !state.signed[state.user+'|TAB '+a.no];}).length;
+  if(ta)t.push({k:ta+' TAB advice'+(ta>1?'s':'')+' to sign',bad:true});
   var ps=POLICIES.filter(function(p){return !state.signed[state.user+'|'+p];}).length;
   if(ps)t.push({k:ps+' polic'+(ps>1?'ies':'y')+' to sign'});return t;}
 
@@ -157,6 +163,13 @@ var VIEWS={
    '<div class="card"><b>My training</b><div class="bar"><span style="width:'+pct+'%"></span></div><small>'+doneN+' of '+MODULES.length+' modules done ('+pct+'%)</small></div>'+
    '<h2>To do</h2><div class="card list">'+(todo.length?todo.map(function(x){return '<div class="row"><div class="t"><b>'+esc(x.k)+'</b></div><span class="pill '+(x.bad?'p-bad':'p-warn')+'">'+(x.bad?'Now':'Soon')+'</span></div>';}).join(''):'<div class="row"><div class="t"><b>All up to date</b><small>Nothing due. Good work.</small></div><span class="pill p-ok">Done</span></div>')+'</div>'+
    '<div class="demo">Prototype: ticks and sign-offs are saved on this phone only. In the live app they go to the Club’s Excel register with your name and the time.</div>';},
+ tab:function(me){
+  return '<h1>TAB venue advices</h1><p style="margin:0;color:var(--muted)">Every TAB operator must read and sign each advice.</p>'+ADVICES.map(function(a){var s=state.signed[state.user+'|TAB '+a.no];
+   return '<div class="card" style="gap:8px"><div class="row"><div class="t"><b>'+esc(a.no)+' '+esc(a.t)+'</b><small>'+esc(a.d)+'</small></div><span class="pill '+(s?'p-ok':'p-bad')+'">'+(s?'Signed':'To sign')+'</span></div>'+
+   '<p style="margin:0">'+esc(a.s)+'</p>'+
+   (s?'<small style="color:var(--ok);font-weight:600">You signed this on '+esc(s)+'.</small>':
+   '<label class="row" style="align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px"><input type="checkbox" data-ack="'+esc(a.no)+'" style="width:22px;height:22px;flex:none;margin-top:2px"><span style="font-size:14px">I, <b>'+esc(me.n)+'</b>, have read and understood TAB venue advice '+esc(a.no)+' and will follow it.</span></label>'+
+   '<button class="btn g" type="button" data-sign="'+esc(a.no)+'" disabled>Sign off</button>')+'</div>';}).join('');},
  certs:function(me){
   return '<h1>My certificates</h1><div class="card list">'+CERTS.map(function(c){var d=me.c[c.id],s=status(d);
    return '<div class="row"><div class="t"><b>'+esc(c.n)+'</b><small>'+esc(c.full)+(d!==null&&d!==undefined?' · expires '+fmt(addDays(d)):'')+'</small></div><span class="pill '+s.c+'">'+s.t+'</span></div>';}).join('')+'</div>'+
@@ -177,12 +190,15 @@ var VIEWS={
   var rows=STAFF.map(function(s){return '<tr><td><b>'+esc(s.n)+'</b><br><small style="color:var(--muted)">'+esc(s.role)+'</small></td>'+CERTS.map(function(c){var st=status(s.c[c.id]);
     return '<td><span class="pill '+st.c+'">'+st.t+'</span></td>';}).join('')+'</tr>';}).join('');
   return '<h1>Manager view</h1><div class="tiles"><div class="tile bad"><b>'+exp+'</b><small>Expired</small></div><div class="tile warn"><b>'+due+'</b><small>Due in 60 days</small></div><div class="tile"><b>'+inc+'</b><small>Training incomplete</small></div></div>'+
+   '<h2>TAB advice sign-offs</h2><div class="tbl"><table><tr><th>Staff</th>'+ADVICES.map(function(a){return '<th>'+esc(a.no)+'</th>';}).join('')+'</tr>'+STAFF.map(function(s,i){return '<tr><td><b>'+esc(s.n)+'</b></td>'+ADVICES.map(function(a){var g=state.signed[i+'|TAB '+a.no];return '<td><span class="pill '+(g?'p-ok':'p-bad')+'">'+(g?esc(g):'Not signed')+'</span></td>';}).join('')+'</tr>';}).join('')+'</table></div>'+
    '<h2>Certificate register</h2><div class="tbl"><table>'+head+rows+'</table></div>'+
    '<div class="demo">Live version: PIN for managers only, reminders emailed to manager@tooleybucsc.com.au 60 and 14 days before expiry.</div>';}
 };
 var BIND={
  train:function(){document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){var m=MODULES.filter(function(x){return x.id===b.dataset.m;})[0];
    if(m.quiz)quiz(m);else{state.done[state.user+'|'+m.id]=1;save();open('train');}};});},
+ tab:function(){document.querySelectorAll('[data-ack]').forEach(function(c){c.onchange=function(){document.querySelector('[data-sign="'+c.dataset.ack+'"]').disabled=!c.checked;};});
+   document.querySelectorAll('[data-sign]').forEach(function(b){b.onclick=function(){state.signed[state.user+'|TAB '+b.dataset.sign]=fmt(TODAY);save();open('tab');};});},
  pol:function(){document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){state.signed[state.user+'|'+b.dataset.p]=fmt(TODAY);save();open('pol');};});}
 };
 function quiz(m){
