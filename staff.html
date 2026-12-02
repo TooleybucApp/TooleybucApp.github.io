@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<title>TSC Staff</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#215213">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: phone app shell. Green header, one scrolling column, fixed bottom tabs. Club look, single light theme. */
+:root{
+  --green:#215213;--green-d:#163a0c;--gold:#F0AD1D;--paper:#FFFFFF;--bg:#F3F5EF;--ink:#1E2A1A;--muted:#55624F;--line:#DDE3D6;
+  --ok:#2E7D32;--ok-s:#E3F1E3;--warn:#B26A00;--warn-s:#FFF1D6;--bad:#C62828;--bad-s:#FDE3E1;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--green)}
+.wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{background:var(--green);color:#fff;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .wrap{padding-block:14px;display:flex;align-items:center;gap:10px}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--gold);color:var(--green);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+header b{display:block;font-size:17px}header small{opacity:.85;font-size:12px}
+.sp{flex:1}
+.hbtn{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:8px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
+main .wrap{padding-block:16px 120px;display:flex;flex-direction:column;gap:12px}
+h1{margin:0;font-size:22px;text-wrap:balance}
+h2{margin:8px 0 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card{background:var(--paper);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.demo{background:var(--warn-s);color:#5a3a00;border-radius:12px;padding:10px 12px;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;min-width:0}
+.row .t{flex:1;min-width:0}.row .t b{display:block;font-size:15px}.row .t small{color:var(--muted);font-size:12.5px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.p-ok{background:var(--ok-s);color:var(--ok)}.p-warn{background:var(--warn-s);color:var(--warn)}.p-bad{background:var(--bad-s);color:var(--bad)}.p-none{background:var(--line);color:var(--muted)}
+.list .row{padding:10px 0;border-top:1px solid var(--line)}.list .row:first-child{border-top:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{background:var(--paper);border-radius:12px;padding:10px 6px;text-align:center}
+.tile b{display:block;font-size:26px;font-variant-numeric:tabular-nums}.tile small{font-size:11.5px;color:var(--muted)}
+.tile.bad b{color:var(--bad)}.tile.warn b{color:var(--warn)}.tile.ok b{color:var(--ok)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:10px;border:0;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.btn.g{background:var(--green);color:#fff}.btn.y{background:var(--gold);color:var(--green)}.btn.o{background:var(--paper);color:var(--green);border:2px solid var(--green)}
+.btn:disabled{opacity:.5}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.bar span{display:block;height:100%;background:var(--green)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--line);z-index:6;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav button{background:none;border:0;font:inherit;font-size:11.5px;color:var(--muted);min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+nav button i{font-style:normal;font-size:20px;font-weight:800;line-height:24px}
+nav button[aria-current="page"]{color:var(--green);font-weight:700}
+.lock{min-height:calc(100% - 80px);display:flex;align-items:center}
+.pin{font:inherit;font-size:28px;letter-spacing:.4em;text-align:center;border:2px solid var(--line);border-radius:12px;padding:10px;width:100%;box-sizing:border-box}
+.err{color:var(--bad);font-size:13px}
+.q{display:flex;flex-direction:column;gap:6px}.q p{margin:0;font-weight:600}
+.opt{text-align:left;background:var(--bg);border:2px solid transparent;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--ink)}
+.opt.right{border-color:var(--ok);background:var(--ok-s)}.opt.wrong{border-color:var(--bad);background:var(--bad-s)}
+.tbl{overflow-x:auto;background:var(--paper);border-radius:14px}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:var(--paper)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%}
+.foot{font-size:11px;color:var(--muted);text-align:center;padding-top:6px}
+select{font:inherit;font-size:15px;padding:8px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+
+</head><body>
+<header><div class="wrap">
+  <div class="logo">TSC</div>
+  <div><b>Staff</b><small id="who">Tooleybuc Sporting Club</small></div>
+  <span class="sp"></span>
+  <a href="https://tooleybucapp.github.io/" style="background:#F0AD1D;color:#215213;font-weight:700;text-decoration:none;border-radius:10px;padding:9px 12px;font-size:14px">‹ Back to app</a>
+  <button class="hbtn" id="lockbtn" type="button" hidden>Lock</button>
+</div></header>
+
+<main><div class="wrap" id="app"></div></main>
+<nav id="nav" hidden><div class="wrap">
+  <button type="button" data-v="home"><i>⌂</i>Home</button>
+  <button type="button" data-v="certs"><i>✓</i>Certificates</button>
+  <button type="button" data-v="train"><i>▶</i>Training</button>
+  <button type="button" data-v="pol"><i>§</i>Policies</button>
+  <button type="button" data-v="mgr"><i>★</i>Manager</button>
+</div></nav>
+
+<script>
+var TODAY=new Date();TODAY.setHours(0,0,0,0);
+function addDays(n){var d=new Date(TODAY);d.setDate(d.getDate()+n);return d;}
+function fmt(d){return d.toLocaleDateString('en-AU',{day:'numeric',month:'short',year:'numeric'});}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+/* SAMPLE DATA ONLY: invented staff, example dates. Real data comes from the Club's Excel register. */
+var CERTS=[
+ {id:'rsa',n:'RSA',full:'Responsible Service of Alcohol'},
+ {id:'rcg',n:'RCG',full:'Responsible Conduct of Gambling'},
+ {id:'fa',n:'First Aid',full:'First Aid (incl. CPR)'},
+ {id:'fss',n:'Food Safety',full:'Food Safety Supervisor / food handler'},
+ {id:'aml',n:'AML/CTF',full:'Anti-money laundering refresher'},
+ {id:'whs',n:'WHS',full:'WHS & emergency induction'}];
+var STAFF=[
+ {n:'Alex Sample',role:'Bar',c:{rsa:400,rcg:380,fa:30,fss:null,aml:200,whs:300}},
+ {n:'Jordan Example',role:'Bar & gaming',c:{rsa:-12,rcg:500,fa:220,fss:null,aml:45,whs:150}},
+ {n:'Sam Placeholder',role:'Bistro',c:{rsa:700,rcg:null,fa:100,fss:55,aml:null,whs:-3}},
+ {n:'Casey Demo',role:'Golf course',c:{rsa:null,rcg:null,fa:410,fss:null,aml:null,whs:260}},
+ {n:'Riley Test',role:'Duty manager',c:{rsa:900,rcg:850,fa:20,fss:600,aml:330,whs:420}}];
+var MODULES=[
+ {id:'ind',n:'Club induction',m:10,quiz:true},
+ {id:'rsa',n:'RSA – our house rules',m:8},
+ {id:'rcg',n:'Gambling – our house rules',m:8},
+ {id:'aml',n:'AML/CTF – spotting and reporting',m:12},
+ {id:'evac',n:'Evacuation & emergencies',m:6},
+ {id:'inc',n:'Incident reporting',m:5},
+ {id:'food',n:'Food safety in the bistro',m:8},
+ {id:'mach',n:'Golf course machinery safety',m:10}];
+var QUIZ=[
+ {q:'A patron is showing signs of intoxication. What do you do?',o:['Serve a light beer instead','Refuse service, offer water or food, and tell the duty manager','Let the next staff member decide'],a:1},
+ {q:'Someone is hurt in the Club. After helping, who do you tell?',o:['Nobody if they seem fine','The duty manager, and it goes in the incident register','Post it in the staff group chat'],a:1},
+ {q:'A patron asks you to break up a large cash payout so no ID is needed. You:',o:['Do it to keep them happy','Politely refuse and report it to the duty manager','Ask a colleague to do it'],a:1}];
+var POLICIES=['Code of conduct','Responsible service of alcohol','Responsible conduct of gambling','AML/CTF program','Work health & safety','Privacy & member data','Uniform & presentation'];
+
+var state={user:null,view:'home',done:{},signed:{},quiz:{}};
+try{var sv=JSON.parse(localStorage.getItem('tscStaffDemo')||'{}');state.done=sv.done||{};state.signed=sv.signed||{};}catch(e){}
+function save(){try{localStorage.setItem('tscStaffDemo',JSON.stringify({done:state.done,signed:state.signed}));}catch(e){}}
+
+function status(days){
+  if(days===null||days===undefined)return{c:'p-none',t:'Not held'};
+  if(days<0)return{c:'p-bad',t:'Expired'};
+  if(days<=60)return{c:'p-warn',t:'Due '+days+'d'};
+  return{c:'p-ok',t:'Current'};}
+var $=function(id){return document.getElementById(id);};
+
+function lock(){
+  state.user=null;$('nav').hidden=true;$('lockbtn').hidden=true;$('who').textContent='Tooleybuc Sporting Club';
+  var opts=STAFF.map(function(s,i){return '<option value="'+i+'">'+esc(s.n)+' – '+esc(s.role)+'</option>';}).join('');
+  $('app').innerHTML='<div class="lock"><div class="card" style="width:100%;gap:12px">'+
+   '<h1>Staff sign in</h1><div class="demo">Preview with sample staff (not real people). Preview PIN is <b>1234</b>.</div>'+
+   '<label for="me" style="font-weight:600">Who are you?</label><select id="me">'+opts+'</select>'+
+   '<label for="pin" style="font-weight:600">Staff PIN</label><input id="pin" class="pin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">'+
+   '<div class="err" id="perr" hidden>That PIN didn’t match. Try again.</div>'+
+   '<button class="btn g" id="go" type="button">Open</button></div></div>';
+  function go(){if($('pin').value==='1234'){state.user=+$('me').value;open('home');}else{$('perr').hidden=false;$('pin').value='';}}
+  $('go').onclick=go;$('pin').onkeydown=function(e){if(e.key==='Enter')go();};}
+
+function open(v){
+  state.view=v;$('nav').hidden=false;$('lockbtn').hidden=false;
+  var me=STAFF[state.user];$('who').textContent=me.n+' · '+me.role;
+  document.querySelectorAll('nav button').forEach(function(b){b.toggleAttribute('aria-current',b.dataset.v===v);if(b.dataset.v===v)b.setAttribute('aria-current','page');});
+  $('app').innerHTML=VIEWS[v](me)+'<div class="foot">TSC Staff · preview v0.1 · 2 Dec 2026 · sample data only</div>';
+  if(BIND[v])BIND[v](me);window.scrollTo(0,0);}
+
+function myTodo(me){
+  var t=[];CERTS.forEach(function(c){var d=me.c[c.id];if(d!==null&&d<=60)t.push({k:c.n+(d<0?' expired':' due in '+d+' days'),bad:d<0});});
+  var left=MODULES.filter(function(m){return !(state.done[state.user+'|'+m.id]);}).length;
+  if(left)t.push({k:left+' training module'+(left>1?'s':'')+' to finish'});
+  var ps=POLICIES.filter(function(p){return !state.signed[state.user+'|'+p];}).length;
+  if(ps)t.push({k:ps+' polic'+(ps>1?'ies':'y')+' to sign'});return t;}
+
+var VIEWS={
+ home:function(me){
+  var todo=myTodo(me),doneN=MODULES.filter(function(m){return state.done[state.user+'|'+m.id];}).length,pct=Math.round(doneN/MODULES.length*100);
+  return '<h1>G’day '+esc(me.n.split(' ')[0])+'</h1>'+
+   '<div class="card"><b>My training</b><div class="bar"><span style="width:'+pct+'%"></span></div><small>'+doneN+' of '+MODULES.length+' modules done ('+pct+'%)</small></div>'+
+   '<h2>To do</h2><div class="card list">'+(todo.length?todo.map(function(x){return '<div class="row"><div class="t"><b>'+esc(x.k)+'</b></div><span class="pill '+(x.bad?'p-bad':'p-warn')+'">'+(x.bad?'Now':'Soon')+'</span></div>';}).join(''):'<div class="row"><div class="t"><b>All up to date</b><small>Nothing due. Good work.</small></div><span class="pill p-ok">Done</span></div>')+'</div>'+
+   '<div class="demo">Prototype: ticks and sign-offs are saved on this phone only. In the live app they go to the Club’s Excel register with your name and the time.</div>';},
+ certs:function(me){
+  return '<h1>My certificates</h1><div class="card list">'+CERTS.map(function(c){var d=me.c[c.id],s=status(d);
+   return '<div class="row"><div class="t"><b>'+esc(c.n)+'</b><small>'+esc(c.full)+(d!==null&&d!==undefined?' · expires '+fmt(addDays(d)):'')+'</small></div><span class="pill '+s.c+'">'+s.t+'</span></div>';}).join('')+'</div>'+
+   '<div class="demo">Which certificates each role needs is still to be confirmed against current NSW and Liquor &amp; Gaming rules.</div>';},
+ train:function(me){
+  return '<h1>Training</h1><div class="card list">'+MODULES.map(function(m){var d=state.done[state.user+'|'+m.id];
+   return '<div class="row"><div class="t"><b>'+esc(m.n)+'</b><small>About '+m.m+' min'+(m.quiz?' · includes quiz':'')+'</small></div>'+
+   (d?'<span class="pill p-ok">Done</span>':'<button class="btn '+(m.quiz?'y':'o')+'" style="min-height:38px;padding:0 12px;font-size:13px" data-m="'+m.id+'" type="button">'+(m.quiz?'Start':'Mark done')+'</button>')+'</div>';}).join('')+'</div>'+
+   '<div id="quiz"></div><div class="demo">Module content is placeholder. We’ll write the real content together.</div>';},
+ pol:function(me){
+  return '<h1>Policies</h1><p style="margin:0;color:var(--muted)">Read each one, then confirm.</p><div class="card list">'+POLICIES.map(function(p){var s=state.signed[state.user+'|'+p];
+   return '<div class="row"><div class="t"><b>'+esc(p)+'</b><small>'+(s?'Signed '+esc(s):'Not yet signed')+'</small></div>'+
+   (s?'<span class="pill p-ok">Signed</span>':'<button class="btn g" style="min-height:38px;padding:0 12px;font-size:13px" data-p="'+esc(p)+'" type="button">I’ve read it</button>')+'</div>';}).join('')+'</div>';},
+ mgr:function(me){
+  var exp=0,due=0;STAFF.forEach(function(s){CERTS.forEach(function(c){var d=s.c[c.id];if(d!==null){if(d<0)exp++;else if(d<=60)due++;}});});
+  var inc=STAFF.filter(function(s,i){return MODULES.some(function(m){return !state.done[i+'|'+m.id];});}).length;
+  var head='<tr><th>Staff</th>'+CERTS.map(function(c){return '<th>'+esc(c.n)+'</th>';}).join('')+'</tr>';
+  var rows=STAFF.map(function(s){return '<tr><td><b>'+esc(s.n)+'</b><br><small style="color:var(--muted)">'+esc(s.role)+'</small></td>'+CERTS.map(function(c){var st=status(s.c[c.id]);
+    return '<td><span class="pill '+st.c+'">'+st.t+'</span></td>';}).join('')+'</tr>';}).join('');
+  return '<h1>Manager view</h1><div class="tiles"><div class="tile bad"><b>'+exp+'</b><small>Expired</small></div><div class="tile warn"><b>'+due+'</b><small>Due in 60 days</small></div><div class="tile"><b>'+inc+'</b><small>Training incomplete</small></div></div>'+
+   '<h2>Certificate register</h2><div class="tbl"><table>'+head+rows+'</table></div>'+
+   '<div class="demo">Live version: PIN for managers only, reminders emailed to manager@tooleybucsc.com.au 60 and 14 days before expiry.</div>';}
+};
+var BIND={
+ train:function(){document.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){var m=MODULES.filter(function(x){return x.id===b.dataset.m;})[0];
+   if(m.quiz)quiz(m);else{state.done[state.user+'|'+m.id]=1;save();open('train');}};});},
+ pol:function(){document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){state.signed[state.user+'|'+b.dataset.p]=fmt(TODAY);save();open('pol');};});}
+};
+function quiz(m){
+  var score=0,ans=0,box=$('quiz');
+  box.innerHTML='<div class="card" style="gap:14px"><b>'+esc(m.n)+' – quiz</b>'+QUIZ.map(function(q,i){return '<div class="q"><p>'+(i+1)+'. '+esc(q.q)+'</p>'+q.o.map(function(o,j){return '<button class="opt" type="button" data-q="'+i+'" data-o="'+j+'">'+esc(o)+'</button>';}).join('')+'</div>';}).join('')+'<div id="qres"></div></div>';
+  box.scrollIntoView({behavior:'smooth'});
+  box.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var qi=+b.dataset.q,q=QUIZ[qi];if(box.querySelector('[data-q="'+qi+'"].right,[data-q="'+qi+'"].wrong'))return;
+    var ok=+b.dataset.o===q.a;b.classList.add(ok?'right':'wrong');if(!ok)box.querySelector('[data-q="'+qi+'"][data-o="'+q.a+'"]').classList.add('right');
+    if(ok)score++;ans++;if(ans===QUIZ.length){var pass=score===QUIZ.length;
+      $('qres').innerHTML='<p style="margin:0;font-weight:700;color:'+(pass?'var(--ok)':'var(--bad)')+'">'+score+' of '+QUIZ.length+(pass?' – passed.':' – you need all '+QUIZ.length+'. Have another go.')+'</p>'+
+       (pass?'<button class="btn g" id="qok" type="button">Finish module</button>':'<button class="btn o" id="qre" type="button">Try again</button>');
+      if(pass)$('qok').onclick=function(){state.done[state.user+'|'+m.id]=1;save();open('train');};else $('qre').onclick=function(){quiz(m);};}};});}
+
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){open(b.dataset.v);};});
+$('lockbtn').onclick=lock;
+lock();
+</script>
+
+</body></html>
