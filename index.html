@@ -33,8 +33,10 @@ nav .wrap.r1 a.stf{align-self:start;justify-self:end;min-height:0!important;widt
 
 
 
+
 <style id="lad-css">.lad{width:100%;border-collapse:collapse;font-size:calc(15px*var(--fs,1))}.lad th,.lad td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}.lad th{color:var(--green);position:sticky;top:0;background:#fff}.lad td:nth-child(1),.lad th:nth-child(1){width:2.2em;color:#777}.lad td:nth-child(3),.lad td:nth-child(4),.lad th:nth-child(3),.lad th:nth-child(4){text-align:right;width:3.6em}.lad tr.lm td{background:#dbe9f6}.lad tr.lf td{background:#fbe0cc}.lad-key{display:flex;gap:12px;margin:0 0 6px;font-size:calc(14px*var(--fs,1))}.lad-key span{padding:3px 10px;border-radius:6px}.hcp.hauto{background:#fff3b0!important;border-color:#d4a838!important}</style>
 <style id="nav2">
+.pk-promo{display:flex;align-items:center;gap:12px;width:100%;border:2px solid #F0AD1D;border-radius:16px;background:#1B1B1B;color:#fff;padding:14px 16px;font:inherit;text-align:left;cursor:pointer}.pk-promo[hidden]{display:none!important}.pk-pi{font-size:calc(26px*var(--fs,1));font-weight:800;color:#F0AD1D;letter-spacing:-1px;flex:none}.pk-pt{display:flex;flex-direction:column;gap:2px;min-width:0}.pk-pt .k{color:#F0AD1D;font-size:calc(12px*var(--fs,1));font-weight:700;letter-spacing:.06em;text-transform:uppercase}.pk-pt b{font-size:calc(20px*var(--fs,1));font-weight:800;line-height:1.2}.pk-pt small{font-size:calc(12.5px*var(--fs,1));opacity:.9}
 nav .wrap.r1{grid-template-columns:repeat(5,minmax(0,1fr)) 30px;padding-block:6px 2px}
 nav .wrap.r2{grid-template-columns:repeat(4,minmax(0,1fr)) 30px;padding-block:2px 6px;border-top:1px solid var(--line)}
 nav .wrap a,nav .wrap .navb{min-height:58px!important;font-size:calc(13px*var(--fs,1))!important;gap:4px!important}
@@ -574,8 +576,16 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
 <div class="card" id="gres"><span class="k">Latest golf results</span><div id="gr-list"></div></div>
 <script id="gres-data" type="application/json">
 {
-"updated": "2026-12-02",
+"updated": "2026-12-07",
 "results": [
+{
+"d": "2026-12-06",
+"t": "Men's Comp",
+"w": [
+"Cancelled – heat (41°)"
+],
+"x": []
+},
 {
 "d": "2026-11-29",
 "t": "Men's Comp",
@@ -700,22 +710,6 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
 ],
 "x": [
 "Non-handicap: 1st Jack Howley $100 · 2nd Eddy I'Anson $100 · 3rd Max Howley $50 · 4th Levi Willis $50 · 5th Gavin Howley $20"
-]
-},
-{
-"d": "2026-10-29",
-"t": "Rugged & Buggered Comp",
-"w": [
-"1st Andrew Flanagan (13) · 42 pts",
-"2nd Mick Jones (22) · 36 pts",
-"3rd Joel Travaglia (16) · 36 pts",
-"4th Mick Watson (16) · 36 pts"
-],
-"x": [
-"NTP 1st: Peter Harley (17)",
-"NTP 5th: Ross Flemming (15)",
-"NTP 7th: Doug Wood (22)",
-"NTP 9th: Peter Harley (17)"
 ]
 }
 ]
@@ -2211,6 +2205,7 @@ var amt=s.amount+n*s.step;
 document.querySelectorAll(".snow-amt").forEach(function(e){e.textContent="Jackpot now $"+amt.toLocaleString("en-AU");});
 }catch(x){}})();
 </script>
+
 
 
 <script>(function(){try{var D=JSON.parse(document.getElementById("poker-data").textContent),now=new Date();
