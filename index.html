@@ -871,7 +871,7 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
 </script>
   <a class="hero teebook" href="https://www.bookatee.com.au/Tooleybuc/?club=Tooleybuc&amp;clubid=41&amp;Submit=Book"><span class="k">Step 1 · Before you play</span><span class="t">Book your tee time ↗</span><span class="s">All members and visitors book on Book-A-Tee, then show your receipt on site.</span></a>
   <div class="card lsn" id="lsn"><span class="k">GOLF LESSONS · MONDAYS</span><span class="t">Lessons with Mark Bowd</span><span class="s">Six 30-minute lessons every Monday: 5:30pm, 6pm, 6:30pm, 7pm, 7:30pm and 8pm. $50 each – <b>juniors $25</b> (Club-sponsored). Book and it's yours straight away – you'll get a confirmation email.</span><a class="btn g lsn-book" href="https://outlook.office.com/book/TooleybucGolfLessons@tooleybucsc.com.au/s/B14QirEqVEy2S0TnrFLO8g2" target="_blank" rel="noopener">Book a lesson – see available times</a><div id="lsn-wk"></div><span class="s lsn-note"><b>Booking for a junior?</b> Type <b>JNR</b> before the player's name (e.g. JNR Sam Smith) and the lesson is $25. Pay at the Club on the night.</span></div>
-  <script id="lesson-data" type="application/json">{"updated": "2026-12-15", "coach": "Mark Bowd", "price": 50, "day": "Monday", "slots": ["17:30", "18:00", "18:30", "19:00", "19:30", "20:00"], "dates": [{"date": "2026-12-21", "booked": ["18:00", "18:30", "19:00", "19:30", "20:00"]}, {"date": "2026-12-28", "booked": []}, {"date": "2027-01-04", "booked": []}, {"date": "2027-01-11", "booked": []}, {"date": "2027-01-18", "booked": [], "opens": "2026-12-21"}]}</script>
+  <script id="lesson-data" type="application/json">{"updated": "2026-12-15", "coach": "Mark Bowd", "price": 50, "day": "Monday", "slots": ["17:30", "18:00", "18:30", "19:00", "19:30", "20:00"], "dates": [{"date": "2026-12-21", "booked": ["18:00", "18:30", "19:00", "19:30", "20:00"]}, {"date": "2026-12-28", "booked": [], "closed": "Christmas break – no lessons"}, {"date": "2027-01-04", "booked": [], "closed": "Christmas break – no lessons"}, {"date": "2027-01-11", "booked": [], "closed": "Christmas break – no lessons"}, {"date": "2027-01-18", "booked": [], "opens": "2026-12-21"}]}</script>
   <h2>Step 2 · Score your round</h2>
   <div class="card">
     <span class="k">How many holes are you playing?</span>
@@ -2115,7 +2115,7 @@ var DN=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],MN=["Jan","Feb","Mar","Apr","
 function lbl(t){var h=+t.slice(0,2),m=t.slice(3);return (h>12?h-12:h)+(m==="00"?"":":"+m)+"pm";}
 function dt(d){var x=new Date(d+"T00:00:00");return DN[x.getDay()]+" "+x.getDate()+" "+MN[x.getMonth()];}
 var now=new Date(),today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
-var list=D.dates.filter(function(x){return x.date>=today;}).slice(0,4);
+var list=D.dates.filter(function(x){return x.date>=today&&!x.closed;}).slice(0,4);
 if(!list.length){document.getElementById("lsn").hidden=true;return;}
 function past(d,t){if(d!==today)return false;var hm=now.getHours()*60+now.getMinutes();return hm>=(+t.slice(0,2))*60+(+t.slice(3));}
 function draw(){days.innerHTML=list.map(function(x,i){return '<button type="button" class="lsn-day'+(x===sel?' on':'')+'" data-i="'+i+'">'+dt(x.date)+'</button>';}).join("");
@@ -2152,7 +2152,8 @@ function dt(d){var x=new Date(d+"T00:00:00");return DN[x.getDay()]+" "+x.getDate
 var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
 var L=D.dates.filter(function(x){return x.date>=p;}).slice(0,4),nx=null;
 var rows=L.map(function(x){var f=D.slots.filter(function(t){return x.booked.indexOf(t)<0;}),n=f.length,b,txt;
- if(x.opens&&x.opens>p){b='<span class="lw-b lw-soon">Opens '+dt(x.opens).slice(4)+'</span>';txt="Booking opens soon";}
+ if(x.closed){b='<span class="lw-b lw-soon">No lessons</span>';txt=x.closed;}
+ else if(x.opens&&x.opens>p){b='<span class="lw-b lw-soon">Opens '+dt(x.opens).slice(4)+'</span>';txt="Booking opens soon";}
  else if(!n){b='<span class="lw-b lw-out">BOOKED OUT</span>';txt="All 6 lessons taken";}
  else{if(!nx)nx=x.date+"|"+f[0];b='<span class="lw-b '+(n<=2?'lw-few':'lw-ok')+'">'+n+' left</span>';txt=(n===6?"All times free":f.map(lbl).join(", "));}
  return '<div class="lw-row"><div><span class="lw-d">'+dt(x.date)+'</span><span class="lw-t">'+txt+'</span></div>'+b+'</div>';}).join("");
