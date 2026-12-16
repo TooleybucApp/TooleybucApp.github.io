@@ -1,0 +1,33 @@
+name: Club web feeds
+# Reads the Club's public pages (Book-A-Tee, website events, What's On, Instagram links, swim)
+# into feeds/ so the Claude app update runs (9:40am, 12:40pm, 5:40pm Sydney) can read them
+# without fetching the web. Commits only when something changed.
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour (UTC); GitHub may start it a little late
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read public pages
+        run: python3 tools/fetch_feeds.py feeds
+      - name: Save if changed
+        run: |
+          git config user.name "TooleybucApp"
+          git config user.email "manager@tooleybucsc.com.au"
+          git add feeds
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Web feeds updated (automatic)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1
