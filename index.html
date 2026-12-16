@@ -488,7 +488,7 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
     <div class="prog" role="img" aria-label="Swim progress: 1,250 of 1,650 km"><span style="width:75.8%"></span></div>
     <span class="s"><b>1,250 km of 1,650 km</b> · 400 km to go · last km update Thu 26 Nov</span>
     <span class="s"><b>Finishing Sun 20 Dec</b> – cheer him in at the Junction, Wentworth, 12 noon · fundraiser at the Crown Hotel from 1pm</span>
-    <span class="s">$165,111 raised of the $170,000 goal for MND, PSP &amp; Parkinson's</span>
+    <span class="s">$195,766 raised of the $210,000 goal for MND, PSP &amp; Parkinson's</span>
     <div class="btns"><a class="btn g" href="https://www.instagram.com/fightthecurrentproject/reel/DgMy5ZOTlIN/">Week twelve video ↗</a><a class="btn y" href="https://fightthecurrent.com.au/">Donate / his story ↗</a></div>
   </div>
   <a class="btn g" style="text-align:center" href="https://www.bookatee.com.au/Tooleybuc/?club=Tooleybuc&amp;clubid=41&amp;Submit=Book">Book a golf tee time ↗</a>
@@ -1710,6 +1710,14 @@ w.addEventListener("click",function(e){var t=e.target.closest(".ls");if(!t)retur
   show(D0);
   /* Live tee sheet: GitHub reads Book-A-Tee hourly into feeds/bookatee.json (tools/fetch_feeds.py). Use it when it is as new or newer; else keep the built-in list. */
   if(window.fetch)fetch("https://tooleybucapp.github.io/feeds/bookatee.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.days&&j.days.length&&j.updated&&j.updated>=D0.updated)show(j);}).catch(function(){});
+}catch(e){}})();
+
+(function(){try{/* Swim fundraising total: GitHub opens fightthecurrent.com.au hourly into feeds/swim.json (tools/fetch_swim.py). Show it only when it is HIGHER than the amount built into the card. */
+  var sp=[].slice.call(document.querySelectorAll(".card.swim .s")).filter(function(s){return /raised of the/.test(s.textContent);})[0];if(!sp||!window.fetch)return;
+  var num=function(t){return +String(t).replace(/[^0-9]/g,"")},m=sp.textContent.match(/\$([0-9,]+) raised of the \$([0-9,]+)/);if(!m)return;
+  fetch("https://tooleybucapp.github.io/feeds/swim.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){var f=j&&j.figures;if(!f||!f.raised||f.raised<=num(m[1]))return;
+    var fmt=function(n){return "$"+Number(n).toLocaleString("en-AU")},g=f.goal&&f.goal>=f.raised?f.goal:num(m[2]);
+    sp.textContent=sp.textContent.replace(m[0],fmt(f.raised)+" raised of the "+fmt(g));}).catch(function(){});
 }catch(e){}})();
 
 (function(){try{var now=new Date(),cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-14);

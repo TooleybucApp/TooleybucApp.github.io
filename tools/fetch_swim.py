@@ -38,9 +38,7 @@ def main():
     m = re.search(r"(?:of|goal)[^$]{0,20}\$\s?([\d,]+(?:\.\d+)?)", flat, re.I)
     if m:
         figs["goal"] = money(m.group(1))
-    m = re.search(r"([\d,]+(?:\.\d+)?)\s*km\s*(?:swum|done|completed|down)", flat, re.I)
-    if m:
-        figs["km"] = float(m.group(1).replace(",", ""))
+    # The site shows no km-swum figure (1,650 km is the river's length), so km stays a manual/report update.
     os.makedirs(OUT, exist_ok=True)
     with open(os.path.join(OUT, "swim.txt"), "w", encoding="utf-8") as f:
         f.write("Source: " + URL + " (opened in a headless browser)\n\n" + text + "\n")
