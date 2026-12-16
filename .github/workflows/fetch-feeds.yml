@@ -22,6 +22,12 @@ jobs:
           python-version: "3.12"
       - name: Read public pages
         run: python3 tools/fetch_feeds.py feeds
+      - name: Read the swim site in a headless browser (it is built by script)
+        continue-on-error: true
+        run: |
+          pip install -q playwright==1.48.0
+          python3 -m playwright install --with-deps chromium > /dev/null
+          python3 tools/fetch_swim.py feeds
       - name: Save if changed
         run: |
           git config user.name "TooleybucApp"

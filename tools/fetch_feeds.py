@@ -19,8 +19,7 @@ SOURCES = {
     "bookatee": "https://www.bookatee.com.au/Tooleybuc/?club=Tooleybuc&clubid=41&Submit=Book",
     "whatson": "https://tooleybucsc.com.au/get-involved-with-special-entertainment-and-regular-events-at-your-club/",
     "home": "https://tooleybucsc.com.au/",
-    "swim": "https://fightthecurrent.com.au/",
-}
+}  # the swim site is read by tools/fetch_swim.py in a headless browser
 EVENTS_API = ("https://tooleybucsc.com.au/wp-json/wp/v2/mec-events?per_page=30&orderby=date"
               "&order=desc&_fields=title,link,date,modified")
 
@@ -140,8 +139,6 @@ def main():
             record(name, True, code, changed)
             if name == "bookatee":
                 bat_json(txt)
-            if name == "swim":  # the swim site is built by script; keep its raw code to find the figures
-                write("swim.html", page)
         except Exception as e:  # keep the last good copy, mark the failure
             record(name, False, getattr(e, "code", None), err=repr(e))
 
