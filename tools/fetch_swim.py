@@ -20,8 +20,12 @@ def main():
     with sync_playwright() as p:
         b = p.chromium.launch()
         pg = b.new_page(viewport={"width": 1280, "height": 2000})
-        pg.goto(URL, wait_until="networkidle", timeout=60000)
-        pg.wait_for_timeout(4000)
+        pg.goto(URL, wait_until="load", timeout=60000)
+        try:  # wait for a dollar figure or km to be drawn (the site keeps the network busy)
+            pg.wait_for_function("/\\$\\s?[0-9]|[0-9]\\s?km/i.test(document.body.innerText)", timeout=30000)
+        except Exception:
+            pass
+        pg.wait_for_timeout(5000)
         text = pg.inner_text("body")
         b.close()
     lines = [re.sub(r"\s+", " ", l).strip() for l in text.splitlines()]
