@@ -75,7 +75,10 @@ def main():
             code, page = get(url)
             if name == "home":
                 raw_home = page
-            changed = write(name + ".txt", "Source: " + url + "\n\n" + text_of(page))
+            txt = text_of(page)
+            if name == "bookatee":  # drop the per-day booking counts (they change all day)
+                txt = "".join(l for l in txt.splitlines(True) if not re.fullmatch(r"\d+\n?", l))
+            changed = write(name + ".txt", "Source: " + url + "\n\n" + txt)
             record(name, True, code, changed)
         except Exception as e:  # keep the last good copy, mark the failure
             record(name, False, getattr(e, "code", None), err=repr(e))
