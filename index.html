@@ -442,7 +442,7 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
   
   </div>
   <a class="hero" href="#draws"><span class="k">Snowball Members Jackpot · every Friday 8:30pm</span><span class="t snow-amt">Jackpot now $1,800</span><span class="s" id="md-next">Next Monthly Members Draw: Friday 18 December, 9pm</span></a>
-  <div class="food"><div class="spec" data-spec></div><div class="fb"><button type="button" class="btn g menu-open">🍽 Bistro menu</button><button type="button" class="btn y" id="fn-home">🎉 Functions</button></div></div>
+  <div class="food"><div class="spec" data-spec></div><div class="simpk"><div class="k">Groups of 6+ · Sports Suite</div><div class="h">Sports Simulator &amp; Dining Package</div><p>Complimentary pizza &amp; discounted drinks for the length of your booking.</p><p class="g">Golf, basketball, hunting, bowling &amp; much more!</p><div class="b"><a class="btn y" href="https://tsc.hdgolf.com/">Book online ↗</a><a class="btn w" href="tel:0350305476">📞 Call to book</a></div><small>T&amp;Cs apply – ask the Club</small></div><div class="fb"><button type="button" class="btn g menu-open">🍽 Bistro menu</button><button type="button" class="btn y" id="fn-home">🎉 Functions</button></div></div>
   <div class="games">
     <button type="button" class="game poker" id="poker-open"><span class="gi">♠♥</span><span><b>Poker</b><small>Texas Hold'em · 6:45pm</small></span></button>
     <button type="button" class="game bingo" id="bingo-open"><span class="gi">B·I·N·G·O</span><span><b>Bingo</b><small>Tue 7:15pm · Thu 11:30am</small></span></button>
@@ -517,6 +517,7 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
   <button class="card tap" type="button" data-t="Meat Tray Raffle" data-d="Meat trays and raffles every Friday from 8:00pm. Tickets at the bar." data-a="call"><span class="t">Meat Tray Raffle</span><span class="s">Every Friday · 8:00pm</span></button>
 </div></section>
 
+<style id="simpk-css">.simpk{background:linear-gradient(135deg,#163a0c,#215213);color:#fff;border:3px solid #F0AD1D;border-radius:16px;padding:14px 16px;margin:12px 0;display:flex;flex-direction:column;gap:4px}.simpk .k{color:#F0AD1D;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:calc(12px*var(--fs,1))}.simpk .h{font-size:calc(22px*var(--fs,1));font-weight:800;line-height:1.15}.simpk p{margin:0;color:#fff!important;font-size:calc(15px*var(--fs,1))}.simpk p.g{opacity:.85;font-size:calc(13px*var(--fs,1))}.simpk .b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.simpk .btn{min-height:44px;font-size:calc(14px*var(--fs,1))}.simpk .btn.w{background:#fff;color:#215213}.simpk small{opacity:.75;font-size:calc(11px*var(--fs,1))}#fn-sheet .box{max-height:92vh;overflow-y:auto}</style>
 <!-- DINE -->
 <section id="v-dine" data-title="Tooleybuc Bistro" hidden><div class="wrap">
   <img class="banner" alt="The Tooleybuc Bistro dining room" data-bistro-banner>
@@ -983,9 +984,10 @@ html.bigtxt .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}html.bigtxt .ti
 </div></div>
 <div class="sheet" id="fn-sheet" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="fn-t">
   <h3 id="fn-t">Function enquiry</h3>
+  <div class="simpk" style="margin:4px 0 8px"><div class="k">Groups of 6+ · Sports Suite</div><div class="h">Sports Simulator &amp; Dining Package</div><p>Complimentary pizza &amp; discounted drinks for the length of your booking.</p><p class="g">Golf, basketball, hunting, bowling &amp; much more!</p><div class="b"><a class="btn y" href="https://tsc.hdgolf.com/">Book online ↗</a><a class="btn w" href="tel:0350305476">📞 Call to book</a></div><small>T&amp;Cs apply – ask the Club</small></div>
   <p class="s">Tell us a little about your event and we'll get back to you.</p>
   <div class="fnf">
-  <label class="s" for="fn-type">Type of function</label><select id="fn-type" class="inp"><option>Birthday</option><option>Wedding</option><option>Engagement</option><option>Wake / memorial</option><option>Conference / meeting</option><option>Christmas party</option><option>Other</option></select>
+  <label class="s" for="fn-type">Type of function</label><select id="fn-type" class="inp"><option>Birthday</option><option>Sports Simulator &amp; Dining Package (6+)</option><option>Wedding</option><option>Engagement</option><option>Wake / memorial</option><option>Conference / meeting</option><option>Christmas party</option><option>Other</option></select>
   <label class="s" for="fn-date">Preferred date</label><input id="fn-date" class="inp" type="date">
   <label class="s" for="fn-n">Number of guests</label><input id="fn-n" class="inp" type="number" inputmode="numeric" min="1" max="300" placeholder="e.g. 40">
   <label class="s" for="fn-name">Your name</label><input id="fn-name" class="inp" autocomplete="name">
