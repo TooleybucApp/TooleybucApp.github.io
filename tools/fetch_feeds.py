@@ -140,6 +140,8 @@ def main():
             record(name, True, code, changed)
             if name == "bookatee":
                 bat_json(txt)
+            if name == "swim":  # the swim site is built by script; keep its raw code to find the figures
+                write("swim.html", page)
         except Exception as e:  # keep the last good copy, mark the failure
             record(name, False, getattr(e, "code", None), err=repr(e))
 
