@@ -1695,7 +1695,8 @@ w.addEventListener("click",function(e){var t=e.target.closest(".ls");if(!t)retur
 })();
 
 (function(){try{
-  var D=JSON.parse(document.getElementById("bat-data").textContent);
+  var D0=JSON.parse(document.getElementById("bat-data").textContent);
+  var show=function(D){
   var now=new Date(),pad=function(n){return (n<10?"0":"")+n},key=function(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())};
   var DN=["SUN","MON","TUE","WED","THU","FRI","SAT"],MN=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
   var map={};D.days.forEach(function(x){map[x.date]=x});
@@ -1705,7 +1706,10 @@ w.addEventListener("click",function(e){var t=e.target.closest(".ls");if(!t)retur
     var esc=function(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
     h+='<div class="d'+(i==0?' today':'')+'"><div class="dl">'+lab+'</div><div><div class="ev">'+(x?esc(x.ev):"Check Book-A-Tee")+'</div>'+(x&&x.note?'<div class="nt">'+esc(x.note)+'</div>':'')+'</div></div>';}
   box.innerHTML=h;
-  var u=D.updated.split("-");document.getElementById("oc-upd").textContent="From Book-A-Tee · updated "+(+u[2])+" "+MN[+u[1]-1].charAt(0)+MN[+u[1]-1].slice(1).toLowerCase();
+  var u=D.updated.split("-");document.getElementById("oc-upd").textContent="From Book-A-Tee · updated "+(+u[2])+" "+MN[+u[1]-1].charAt(0)+MN[+u[1]-1].slice(1).toLowerCase();};
+  show(D0);
+  /* Live tee sheet: GitHub reads Book-A-Tee hourly into feeds/bookatee.json (tools/fetch_feeds.py). Use it when it is as new or newer; else keep the built-in list. */
+  if(window.fetch)fetch("https://tooleybucapp.github.io/feeds/bookatee.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&j.days&&j.days.length&&j.updated&&j.updated>=D0.updated)show(j);}).catch(function(){});
 }catch(e){}})();
 
 (function(){try{var now=new Date(),cut=new Date(now.getFullYear(),now.getMonth(),now.getDate()-14);

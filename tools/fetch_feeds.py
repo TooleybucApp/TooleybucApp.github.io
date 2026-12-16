@@ -54,6 +54,64 @@ def write(name, content):
     return old != content
 
 
+MONTHS = {m: i + 1 for i, m in enumerate("January February March April May June July August "
+                                          "September October November December".split())}
+
+
+def tidy_event(ev):
+    """Book-A-Tee day text -> (ev, note) as the app's bat-data uses them."""
+    ev = re.sub(r"(?i)^green fees$", "Green Fees", ev.strip())
+    ev = ev.replace("Green Fees Plus Group Bookings", "Green Fees Plus Group Booking")
+    note = None
+    m = re.match(r"(?i)^course closed\b\s*(.*)$", ev)
+    if m:
+        rest = m.group(1).strip()
+        g = re.search(r"Green Fees.*$", rest)
+        if g and g.start() > 0:  # "COURSE CLOSED til 10am for ... Green Fees ..." -> note + event
+            note = "Course closed " + rest[:g.start()].strip()
+            ev = g.group(0).strip()
+        elif g and g.start() == 0:
+            note, ev = "Course closed", rest
+        else:  # "COURSE CLOSED - MERRY CHRISTMAS!"
+            rest = re.sub(r"^[-–:]\s*", "", rest)
+            if rest.isupper():
+                rest = rest.title()
+            ev = "Course closed" + (" – " + rest if rest else "")
+    return ev, note
+
+
+def bat_json(txt):
+    """feeds/bookatee.json in the app's bat-data format; the live app reads it when it opens."""
+    try:
+        from zoneinfo import ZoneInfo
+        today = datetime.now(ZoneInfo("Australia/Sydney")).date()
+    except Exception:
+        today = datetime.now(timezone.utc).date()
+    lines = [l for l in txt.splitlines() if l.strip()]
+    days = []
+    for i, l in enumerate(lines[:-1]):
+        m = re.fullmatch(r"(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday) (\w+) (\d{1,2})", l.strip())
+        if not m or m.group(2) not in MONTHS:
+            continue
+        mo, dd = MONTHS[m.group(2)], int(m.group(3))
+        yr = today.year + (1 if mo < today.month - 1 else 0)  # Jan listed in Dec = next year
+        date = "%04d-%02d-%02d" % (yr, mo, dd)
+        if date < today.isoformat():
+            continue
+        ev, note = tidy_event(lines[i + 1])
+        d = {"date": date, "ev": ev}
+        if note:
+            d["note"] = note
+        days.append(d)
+    if not days:
+        return
+    path = os.path.join(OUT, "bookatee.json")
+    old = json.load(open(path)) if os.path.exists(path) else {}
+    updated = old.get("updated") if old.get("days") == days else today.isoformat()
+    write("bookatee.json", json.dumps({"updated": updated, "source": "Book-A-Tee (GitHub feed)", "days": days},
+                                      indent=1, ensure_ascii=False) + "\n")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -80,6 +138,8 @@ def main():
                 txt = "".join(l for l in txt.splitlines(True) if not re.fullmatch(r"\d+\n?", l))
             changed = write(name + ".txt", "Source: " + url + "\n\n" + txt)
             record(name, True, code, changed)
+            if name == "bookatee":
+                bat_json(txt)
         except Exception as e:  # keep the last good copy, mark the failure
             record(name, False, getattr(e, "code", None), err=repr(e))
 
