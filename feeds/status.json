@@ -1,0 +1,34 @@
+{
+ "_last_update": "2026-12-16T04:02:09Z",
+ "_note": "content_changed = when that source's saved text last changed (UTC). ok=false means the last read failed and the saved copy is older.",
+ "bookatee": {
+  "content_changed": "2026-12-16T04:02:09Z",
+  "http": 200,
+  "ok": true
+ },
+ "events": {
+  "content_changed": "2026-12-16T04:02:09Z",
+  "http": 200,
+  "ok": true
+ },
+ "home": {
+  "content_changed": "2026-12-16T04:02:09Z",
+  "http": 200,
+  "ok": true
+ },
+ "instagram": {
+  "content_changed": "2026-12-16T04:02:09Z",
+  "http": 200,
+  "ok": true
+ },
+ "swim": {
+  "content_changed": "2026-12-16T04:02:09Z",
+  "http": 200,
+  "ok": true
+ },
+ "whatson": {
+  "content_changed": "2026-12-16T04:02:09Z",
+  "http": 200,
+  "ok": true
+ }
+}
