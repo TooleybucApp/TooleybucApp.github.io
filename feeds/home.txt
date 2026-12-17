@@ -88,14 +88,14 @@ Facebook-f
 Instagram
 Name *
 Email *
+Phone Name Email
 Phone number
-Name Phone Email
 Message *
 Send
 View on Google Maps >
 Name *
-Message Name number
 Email *
+Phone Email Name
 Phone number
 Message *
 Send
