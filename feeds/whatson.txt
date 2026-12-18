@@ -288,7 +288,7 @@ Facebook-f
 Instagram
 Name *
 Email *
-Name Email Message
+Phone Message Name
 Phone number
 Message *
 Send
@@ -296,7 +296,7 @@ View on Google Maps >
 Name *
 Email *
 Phone number
-Name Email number
+number Message Name
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
