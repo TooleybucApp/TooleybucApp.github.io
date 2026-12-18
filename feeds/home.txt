@@ -89,13 +89,13 @@ Instagram
 Name *
 Email *
 Phone number
-Phone Name Email
+Name number Message
 Message *
 Send
 View on Google Maps >
-Message Phone Email
 Name *
 Email *
+number Message Name
 Phone number
 Message *
 Send
