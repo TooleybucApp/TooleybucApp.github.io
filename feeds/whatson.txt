@@ -289,12 +289,12 @@ Instagram
 Name *
 Email *
 Phone number
-number Name Message
+number Email Name
 Message *
 Send
 View on Google Maps >
-Message Name Email
 Name *
+Name Message number
 Email *
 Phone number
 Message *
