@@ -288,15 +288,15 @@ Facebook-f
 Instagram
 Name *
 Email *
+number Phone Email
 Phone number
-number Email Name
 Message *
 Send
 View on Google Maps >
 Name *
-Name Message number
 Email *
 Phone number
+Name Message Email
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
