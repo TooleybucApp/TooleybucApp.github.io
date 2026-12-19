@@ -288,14 +288,14 @@ Facebook-f
 Instagram
 Name *
 Email *
+Name number Email
 Phone number
-Name number Message
 Message *
 Send
 View on Google Maps >
 Name *
+Phone Message Email
 Email *
-Message Email Name
 Phone number
 Message *
 Send
