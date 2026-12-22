@@ -86,17 +86,17 @@ Phone: (03) 5030 5476
 Email: enquiries@tooleybucsc.com.au
 Facebook-f
 Instagram
-Phone Name Message
 Name *
 Email *
+number Email Phone
 Phone number
 Message *
 Send
 View on Google Maps >
 Name *
-Phone number Email
 Email *
 Phone number
+Name Message Email
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
