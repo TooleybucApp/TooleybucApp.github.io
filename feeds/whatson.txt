@@ -272,7 +272,7 @@ Facebook-f
 Instagram
 Name *
 Email *
-Name number Email
+number Message Email
 Phone number
 Message *
 Send
@@ -280,7 +280,7 @@ View on Google Maps >
 Name *
 Email *
 Phone number
-Email Name Message
+Email Phone number
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
