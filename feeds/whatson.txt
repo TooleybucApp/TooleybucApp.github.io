@@ -272,15 +272,15 @@ Facebook-f
 Instagram
 Name *
 Email *
-Phone Email number
 Phone number
+Name Phone number
 Message *
 Send
 View on Google Maps >
 Name *
 Email *
-Phone number Message
 Phone number
+Email number Phone
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
