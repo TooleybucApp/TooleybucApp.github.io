@@ -272,13 +272,13 @@ Facebook-f
 Instagram
 Name *
 Email *
-Phone Name number
 Phone number
+Phone Name number
 Message *
 Send
 View on Google Maps >
-Email Name Message
 Name *
+Phone Email Name
 Email *
 Phone number
 Message *
