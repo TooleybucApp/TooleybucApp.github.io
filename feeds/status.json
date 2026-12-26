@@ -1,29 +1,27 @@
 {
- "_last_update": "2026-12-26T09:58:54Z",
+ "_last_update": "2026-12-26T16:25:38Z",
  "_note": "content_changed = when that source's saved text last changed (UTC). ok=false means the last read failed and the saved copy is older.",
  "bookatee": {
-  "content_changed": "2026-12-25T17:45:44Z",
+  "content_changed": "2026-12-26T16:25:38Z",
   "http": 200,
   "ok": true
  },
  "events": {
   "content_changed": "2026-12-26T09:58:54Z",
-  "http": 200,
-  "ok": true
+  "error": "URLError(TimeoutError('timed out'))",
+  "http": null,
+  "ok": false
  },
  "home": {
   "content_changed": "2026-12-26T09:58:54Z",
-  "http": 200,
-  "ok": true
- },
- "instagram": {
-  "content_changed": null,
-  "http": 200,
-  "ok": true
+  "error": "URLError(TimeoutError('timed out'))",
+  "http": null,
+  "ok": false
  },
  "whatson": {
   "content_changed": "2026-12-26T09:58:54Z",
-  "http": 200,
-  "ok": true
+  "error": "URLError(TimeoutError('timed out'))",
+  "http": null,
+  "ok": false
  }
 }
