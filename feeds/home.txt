@@ -88,13 +88,13 @@ Facebook-f
 Instagram
 Name *
 Email *
-Phone Email Message
 Phone number
+Email Message Name
 Message *
 Send
 View on Google Maps >
-Name *
 number Message Email
+Name *
 Email *
 Phone number
 Message *
