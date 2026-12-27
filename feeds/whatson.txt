@@ -271,7 +271,7 @@ Email: enquiries@tooleybucsc.com.au
 Facebook-f
 Instagram
 Name *
-Message number Email
+Name Phone Message
 Email *
 Phone number
 Message *
@@ -279,8 +279,8 @@ Send
 View on Google Maps >
 Name *
 Email *
-number Name Phone
 Phone number
+Phone Message Email
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
