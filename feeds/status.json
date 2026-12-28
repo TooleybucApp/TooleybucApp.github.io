@@ -8,20 +8,20 @@
  },
  "events": {
   "content_changed": "2026-12-27T22:40:53Z",
-  "error": "URLError(TimeoutError('timed out'))",
-  "http": null,
+  "error": "<HTTPError 403: 'Forbidden'>",
+  "http": 403,
   "ok": false
  },
  "home": {
   "content_changed": "2026-12-27T22:40:53Z",
-  "error": "URLError(TimeoutError('timed out'))",
-  "http": null,
+  "error": "<HTTPError 403: 'Forbidden'>",
+  "http": 403,
   "ok": false
  },
  "whatson": {
   "content_changed": "2026-12-27T22:40:53Z",
-  "error": "URLError(TimeoutError('timed out'))",
-  "http": null,
+  "error": "<HTTPError 403: 'Forbidden'>",
+  "http": 403,
   "ok": false
  }
 }
