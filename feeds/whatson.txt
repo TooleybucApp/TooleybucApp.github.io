@@ -277,12 +277,12 @@ Instagram
 Name *
 Email *
 Phone number
-Email Message Phone
+Email Message number
 Message *
 Send
 View on Google Maps >
-Message Phone number
 Name *
+Name Message number
 Email *
 Phone number
 Message *
