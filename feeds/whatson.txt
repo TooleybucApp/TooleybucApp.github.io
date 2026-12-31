@@ -277,14 +277,14 @@ Instagram
 Name *
 Email *
 Phone number
-Phone number Email
+Name Phone number
 Message *
 Send
 View on Google Maps >
 Name *
 Email *
 Phone number
-Message number Email
+Phone Email Message
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
