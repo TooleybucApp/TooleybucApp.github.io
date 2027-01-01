@@ -88,15 +88,15 @@ Facebook-f
 Instagram
 Name *
 Email *
-Email Message Name
 Phone number
+Phone Email Name
 Message *
 Send
 View on Google Maps >
 Name *
 Email *
 Phone number
-Phone number Name
+Phone Email number
 Message *
 Send
 Sign up to our newsletter to receive the latest news and updates.
