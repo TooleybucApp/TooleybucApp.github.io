@@ -1,11 +1,7 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "source": "Book-A-Tee (GitHub feed)",
  "days": [
-  {
-   "date": "2027-01-01",
-   "ev": "COURSE opens for golf at 9am - Green Fees"
-  },
   {
    "date": "2027-01-02",
    "ev": "Green Fees"
